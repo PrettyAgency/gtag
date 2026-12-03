@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&amp;family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&amp;display=swap">
 <link rel="preload" as="image" href="assets/img/paddock-soil.webp" type="image/webp" fetchpriority="high">
-<link rel="stylesheet" href="assets/css/styles.css?v=1">
+<link rel="stylesheet" href="assets/css/styles.css?v=2">
 <script src="assets/js/main.js?v=1" defer></script>
 
 <script type="application/ld+json">
@@ -294,7 +294,7 @@
       <div class="formcard rv">
         <!-- Set data-endpoint to a form handler URL (POST, multipart/form-data) to send enquiries directly.
              While it is empty, a valid enquiry opens the visitor's email app addressed to GT Ag. -->
-        <form id="enquiry" action="mailto:grahame@gtag.com.au" method="post" novalidate data-endpoint="" data-mailto="grahame@gtag.com.au" aria-label="Enquiry form">
+        <form id="enquiry" novalidate data-endpoint="" data-mailto="grahame@gtag.com.au" aria-label="Enquiry form">
           <div class="banner bad" id="form-errors" role="alert" hidden><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="11" cy="11" r="9"/><path d="M11 6.5v5.5M11 15.2v.3"/></svg><span><b>Please check the highlighted fields.</b> Your enquiry has not been sent yet.</span></div>
           <div class="banner bad" id="form-failed" role="alert" hidden><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" style="flex:none;margin-top:2px"><circle cx="11" cy="11" r="9"/><path d="M11 6.5v5.5M11 15.2v.3"/></svg><span><b>Sorry, that did not send.</b> Please try again, or call us on <a href="tel:+61740955570" style="color:#7A1508;font-weight:600">07 4095 5570</a>.</span></div>
           <div class="formgrid">
@@ -311,6 +311,7 @@
             </div>
           </div>
         </form>
+        <noscript><style>#enquiry{display:none}</style><p class="nojs">The enquiry form needs JavaScript. Email <a href="mailto:grahame@gtag.com.au">grahame@gtag.com.au</a> or call <a href="tel:+61740955570">07 4095 5570</a>.</p></noscript>
         <div class="sent" id="form-sent" role="status" tabindex="-1" hidden>
           <span class="tick"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#FBF8F2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13.5l4.5 4.5L20 8.5"/></svg></span>
           <h3 id="sent-title" style="font-size:clamp(30px,3.4vw,44px)">Thanks, your enquiry is on its way.</h3>
