@@ -19,6 +19,12 @@ assets/js/main.js       Scroll journey, menu, form validation (no dependencies)
 assets/img/             WebP photos (800w and 1296w), paddock layers, logos, icons, OG image
 ```
 
+## GitHub Pages preview
+
+The repo is published at https://prettyagency.github.io/gtag/ (Pages source: `main`, root). All asset paths are relative, so the same files work in that `/gtag/` subfolder and at the root of the IIS site. `.nojekyll` tells Pages to serve the files as-is.
+
+On the preview, the canonical URL and the social share image still point at https://www.gtag.com.au/, so search engines treat the live domain as the real site and the share image appears once the site is live there.
+
 ## Deploying to IIS
 
 1. Create (or point) the IIS site at a folder containing everything in this repo.
