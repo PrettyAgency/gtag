@@ -15,7 +15,7 @@ sitemap.xml             Home page with image entries
 site.webmanifest        Icons and theme colour
 favicon.ico
 assets/css/styles.css   All styles
-assets/js/main.js       Scroll journey, menu, form validation (no dependencies)
+assets/js/main.js       Scroll journey and menu (no dependencies)
 assets/img/             WebP photos (800w and 1296w), paddock layers, logos, icons, OG image
 ```
 
@@ -41,30 +41,11 @@ Deploying is a file copy. Changing `web.config` reloads only this site's configu
 
 HTML, robots.txt and sitemap.xml cache for 5 minutes. Everything under `/assets/` caches for a year (`immutable`). When you change a CSS, JS or image file, bump its `?v=` number in `index.html` (for example `styles.css?v=2`) so browsers fetch the new copy.
 
-## The enquiry form
+## Contact section
 
-The form validates in the browser, then sends in one of two ways:
+There is no enquiry form for now (removed to avoid form spam). The Contact section shows the store phone number, a "Call us" button, the street address and a "Get directions" link. No email address appears anywhere on the site. All "Contact us" links jump to `#contact`.
 
-Enquiries are sent with [FormSubmit](https://formsubmit.co) (free, no account) to **operation@gtag.com.au**, with a copy (`_cc`) to **admin@gtag.com.au**. The email arrives as a table, with the subject "Website enquiry: <topic> - <name>", and replying goes straight to the visitor's email address.
-
-**One-time activation (do this once, on the live domain or the preview):**
-
-1. Submit a test enquiry through the form. The site shows "did not send" this first time; that is expected.
-2. FormSubmit emails an activation link to operation@gtag.com.au. Click it.
-3. The confirmation email includes a random-looking alias for the address. Replace `operation@gtag.com.au` in `data-endpoint` with that alias (`https://formsubmit.co/ajax/<alias>`), so the operations address no longer appears in the page source.
-4. Send another test enquiry and check that it reaches both inboxes.
-
-FormSubmit ties activation to the website domain, so if the first activation was done on the GitHub Pages preview, it may ask again once the site is live on www.gtag.com.au.
-
-`admin@gtag.com.au` stays in a hidden `_cc` field, so it can be seen in the page source. To keep it out completely, remove the `_cc` field and forward operation@ to admin@ in the mail system instead.
-
-If sending fails (or before activation), the visitor sees "Sorry, that did not send" with the phone number. There is no `mailto` fallback and no email address shown on the page.
-
-The form posts as `multipart/form-data` and accepts any endpoint that returns 2xx, so FormSubmit can be swapped for another service or a server handler by changing `data-endpoint`.
-
-Fields posted: `name`, `farm`, `email`, `phone`, `topic`, `message`, plus a hidden `website` honeypot field that should be empty (bots fill it in; the script drops those).
-
-If the endpoint is on another domain, its origin is already allowed by `connect-src 'self' https:` in the Content-Security-Policy.
+If a form is added back later, it needs a form handler (for example FormSubmit, Formspree or Web3Forms, or a small handler on the server) plus spam protection such as a honeypot field or Cloudflare Turnstile. Enquiries should go to operation@gtag.com.au and admin@gtag.com.au.
 
 ## Content to confirm before launch
 
@@ -80,4 +61,4 @@ If the endpoint is on another domain, its origin is already allowed by `connect-
 
 ## Accessibility and motion
 
-The scroll journey switches off for visitors with "reduce motion" turned on, on very short or very tall screens, and when JavaScript is off; they get a static hero instead. All controls are real links and buttons, the menu closes on Escape, and form errors are announced and focus the first problem field.
+The scroll journey switches off for visitors with "reduce motion" turned on, on very short or very tall screens, and when JavaScript is off; they get a static hero instead. All controls are real links and buttons, and the menu closes on Escape.
