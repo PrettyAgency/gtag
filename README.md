@@ -45,8 +45,22 @@ HTML, robots.txt and sitemap.xml cache for 5 minutes. Everything under `/assets/
 
 The form validates in the browser, then sends in one of two ways:
 
-- **Needed before launch:** set `data-endpoint` on `<form id="enquiry">` to any URL that accepts a `POST` of `multipart/form-data` and returns a 2xx status, for example a form service (Formspree, Basin, Web3Forms) or a small handler on the server. The visitor then sees the success state in the page, or an error message with the phone number if sending fails.
-- **While `data-endpoint` is empty**, a valid enquiry shows the "did not send, please call 07 4095 5570" message. There is deliberately no email fallback: no email address is published anywhere on the site, to keep it away from spam harvesters.
+Enquiries are sent with [FormSubmit](https://formsubmit.co) (free, no account) to **operation@gtag.com.au**, with a copy (`_cc`) to **admin@gtag.com.au**. The email arrives as a table, with the subject "Website enquiry: <topic> - <name>", and replying goes straight to the visitor's email address.
+
+**One-time activation (do this once, on the live domain or the preview):**
+
+1. Submit a test enquiry through the form. The site shows "did not send" this first time; that is expected.
+2. FormSubmit emails an activation link to operation@gtag.com.au. Click it.
+3. The confirmation email includes a random-looking alias for the address. Replace `operation@gtag.com.au` in `data-endpoint` with that alias (`https://formsubmit.co/ajax/<alias>`), so the operations address no longer appears in the page source.
+4. Send another test enquiry and check that it reaches both inboxes.
+
+FormSubmit ties activation to the website domain, so if the first activation was done on the GitHub Pages preview, it may ask again once the site is live on www.gtag.com.au.
+
+`admin@gtag.com.au` stays in a hidden `_cc` field, so it can be seen in the page source. To keep it out completely, remove the `_cc` field and forward operation@ to admin@ in the mail system instead.
+
+If sending fails (or before activation), the visitor sees "Sorry, that did not send" with the phone number. There is no `mailto` fallback and no email address shown on the page.
+
+The form posts as `multipart/form-data` and accepts any endpoint that returns 2xx, so FormSubmit can be swapped for another service or a server handler by changing `data-endpoint`.
 
 Fields posted: `name`, `farm`, `email`, `phone`, `topic`, `message`, plus a hidden `website` honeypot field that should be empty (bots fill it in; the script drops those).
 

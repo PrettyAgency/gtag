@@ -211,8 +211,19 @@
       /* No email address is published, so without an endpoint the form cannot send: point people to the phone */
       if (!endpoint) { failed(); return; }
       busy(true);
-      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); busy(false); form.reset(); showSent(); })
+      var data = new FormData(form);
+      data.delete('website'); /* honeypot is empty here; keep it out of the email */
+      data.set('_subject', 'Website enquiry: ' + val('topic') + ' - ' + val('name'));
+      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json().catch(function () { return {}; });
+        })
+        .then(function (d) {
+          /* FormSubmit answers 200 with success "false" when it refuses (e.g. before activation) */
+          if (d && (d.success === false || d.success === 'false')) throw new Error(d.message || 'Not sent');
+          busy(false); form.reset(); showSent();
+        })
         .catch(failed);
     });
 
