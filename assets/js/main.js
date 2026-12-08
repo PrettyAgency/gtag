@@ -180,11 +180,7 @@
       submitBtn.disabled = on;
       submitLabel.textContent = on ? 'Sending' : 'Send enquiry';
     }
-    function showSent(viaEmailApp) {
-      if (viaEmailApp) {
-        document.getElementById('sent-title').textContent = 'Your email app should now be open.';
-        document.getElementById('sent-body').innerHTML = 'Press send there to reach the GT Ag team. If nothing opened, email <a href="mailto:grahame@gtag.com.au" style="font-weight:600">grahame@gtag.com.au</a> or call <a href="tel:+61740955570" style="font-weight:600">07 4095 5570</a>.';
-      }
+    function showSent() {
       form.hidden = true;
       sent.hidden = false;
       sent.focus();
@@ -208,25 +204,16 @@
         return;
       }
       errBox.hidden = true;
-      if (val('website')) { showSent(false); return; } /* honeypot: quietly drop bots */
+      if (val('website')) { showSent(); return; } /* honeypot: quietly drop bots */
 
+      function failed() { busy(false); failBox.hidden = false; failBox.setAttribute('tabindex', '-1'); failBox.focus(); }
       var endpoint = form.getAttribute('data-endpoint');
-      if (endpoint) {
-        busy(true);
-        fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); busy(false); form.reset(); showSent(false); })
-          .catch(function () { busy(false); failBox.hidden = false; failBox.focus && failBox.setAttribute('tabindex', '-1'); failBox.focus(); });
-        return;
-      }
-      /* No endpoint configured: hand the enquiry to the visitor's email app */
-      var to = form.getAttribute('data-mailto');
-      var body = 'Name: ' + val('name') +
-        (val('farm') ? '\nFarm or business: ' + val('farm') : '') +
-        '\nEmail: ' + val('email') +
-        (val('phone') ? '\nPhone: ' + val('phone') : '') +
-        '\nTopic: ' + val('topic') + '\n\n' + val('message');
-      window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Website enquiry: ' + val('topic')) + '&body=' + encodeURIComponent(body);
-      showSent(true);
+      /* No email address is published, so without an endpoint the form cannot send: point people to the phone */
+      if (!endpoint) { failed(); return; }
+      busy(true);
+      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); busy(false); form.reset(); showSent(); })
+        .catch(failed);
     });
 
     document.getElementById('form-reset').addEventListener('click', function () {
@@ -237,7 +224,4 @@
     });
   }
 
-  /* ---------- Footer year ---------- */
-  var y = document.getElementById('year');
-  if (y) y.textContent = String(new Date().getFullYear());
 })();

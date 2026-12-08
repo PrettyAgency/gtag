@@ -45,8 +45,8 @@ HTML, robots.txt and sitemap.xml cache for 5 minutes. Everything under `/assets/
 
 The form validates in the browser, then sends in one of two ways:
 
-- **Default (no setup):** `data-endpoint` on `<form id="enquiry">` is empty, so a valid enquiry opens the visitor's email app with a pre-filled message to grahame@gtag.com.au.
-- **Direct send (recommended):** set `data-endpoint` to any URL that accepts a `POST` of `multipart/form-data` and returns a 2xx status, for example a form service (Formspree, Basin, Web3Forms) or a small handler on the server. The visitor then sees the success state in the page, or an error message with the phone number if sending fails.
+- **Needed before launch:** set `data-endpoint` on `<form id="enquiry">` to any URL that accepts a `POST` of `multipart/form-data` and returns a 2xx status, for example a form service (Formspree, Basin, Web3Forms) or a small handler on the server. The visitor then sees the success state in the page, or an error message with the phone number if sending fails.
+- **While `data-endpoint` is empty**, a valid enquiry shows the "did not send, please call 07 4095 5570" message. There is deliberately no email fallback: no email address is published anywhere on the site, to keep it away from spam harvesters.
 
 Fields posted: `name`, `farm`, `email`, `phone`, `topic`, `message`, plus a hidden `website` honeypot field that should be empty (bots fill it in; the script drops those).
 
